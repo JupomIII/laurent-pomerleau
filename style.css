@@ -1189,11 +1189,27 @@ h2 {
   }
 }
 
-/* ---------- Impression : deux pages A4 ---------- */
+/* ---------- Impression : même mise en page et mêmes couleurs que le site ---------- */
 
 @media print {
   @page {
-    margin: 12mm 14mm;
+    size: letter;
+    margin: 10mm;
+  }
+
+  html,
+  body,
+  .section-dark,
+  .section-light,
+  .hero,
+  .site-footer,
+  .gallery figure,
+  .profile-card,
+  .btn,
+  .ph,
+  .sponsor-logo {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   html {
@@ -1201,396 +1217,88 @@ h2 {
   }
 
   body {
-    background: #fff;
-    color: var(--ink);
-    font-size: 9.5pt;
-    line-height: 1.4;
+    font-size: 11pt;
   }
 
-  /* Les blocs reveles au defilement doivent rester visibles */
-  .js .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
+  /* Éléments interactifs ou inutiles sur papier */
   .site-header,
   .menu-toggle,
   .main-nav,
   .nav-cta,
   #contact,
-  .sponsor-placeholder {
+  .sponsor-placeholder,
+  .sponsor:has(.sponsor-placeholder) {
     display: none !important;
   }
 
-  .wrap {
-    max-width: none;
-    padding: 0;
+  /* Les blocs animés doivent rester visibles */
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
-  .narrow .intro,
-  .intro.center {
-    max-width: none;
-  }
-
-  /* Ouverture compacte */
+  /* Hero : même image et même titre, plus compact */
   .hero {
-    height: auto;
+    height: 95mm;
     min-height: 0;
-    padding-bottom: 2mm;
-    border-bottom: 2px solid var(--teal);
-    background: none;
-    color: var(--ink);
-  }
-
-  .hero-image {
-    position: static;
-    height: 26mm;
-    border-radius: 6px;
-    object-position: center 20%;
-  }
-
-  .hero-shade {
-    display: none;
   }
 
   .hero-copy {
-    position: static;
-    transform: none;
-    width: auto;
-    padding-top: 3mm;
-    color: var(--ink);
+    bottom: 8mm;
   }
 
   .hero h1 {
-    font-size: 20pt;
+    font-size: 36pt;
   }
 
-  .hero-meta {
-    margin-top: 1mm;
-    font-size: 8pt;
-    color: var(--muted-light);
-  }
-
-  /* Sections */
+  /* Sections : même fond que l'écran, espacement réduit */
   .section {
-    padding: 3mm 0;
-  }
-
-  .section-dark,
-  .section-light {
-    background: none;
-    color: var(--ink);
-  }
-
-  .section-dark h2 {
-    color: var(--ink);
+    padding: 8mm 0;
   }
 
   h2 {
-    font-size: 13pt;
+    font-size: 20pt;
   }
 
   .intro {
-    margin-top: 1.5mm;
-    font-size: 8.5pt;
-    color: var(--muted-light);
+    font-size: 10pt;
   }
 
-  .label {
-    margin: 3mm 0 2mm;
-    font-size: 8pt;
+  /* Éviter les coupures au milieu d'un bloc */
+  .profile-card,
+  .race,
+  .gallery figure,
+  .head-photo,
+  .split-photo,
+  .honours-row,
+  .timeline li {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   h2,
   h3,
+  .season-year,
   .label {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  p {
-    orphans: 2;
-    widows: 2;
-  }
-
-  .profile-card,
-  .split-photo,
-  .gallery figure,
-  .sponsor,
-  .timeline li,
-  .honours-row {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  /* Profil */
-  .profile-card {
-    grid-template-columns: 32mm minmax(0, 1fr);
-    gap: 4mm;
-    align-items: start;
-    margin-top: 3mm;
-    padding: 0;
-    background: none;
-  }
-
-  .profile-photo {
-    height: 30mm;
-  }
-
-  .profile-facts > div {
-    grid-template-columns: 24mm minmax(0, 1fr);
-    padding: 1.2mm 0;
-  }
-
-  .profile-facts dd {
-    font-size: 9pt;
-  }
-
-  .profile-facts > div.is-key {
-    margin: 1mm 0 0;
-    padding: 1.5mm 2mm;
-    background: none;
-    border-color: rgba(11, 127, 132, 0.45);
-  }
-
-  /* Emplacements photo et saisons */
-  .ph {
-    background: none;
-    border-color: rgba(11, 127, 132, 0.4);
-    color: var(--muted-light);
-    font-size: 7pt;
-  }
-
-  .ph-dark {
-    border-color: rgba(11, 127, 132, 0.4);
-    color: var(--muted-light);
-  }
-
   .season {
-    margin-top: 3mm;
+    break-inside: auto;
   }
 
   .season-year {
-    padding-bottom: 1.5mm;
-    font-size: 7.5pt;
-  }
-
-  .season-block {
-    padding: 1.5mm 0;
-  }
-
-  .season-block h3 {
-    font-size: 9pt;
-  }
-
-  .season-year {
-    font-size: 13pt;
-    padding-bottom: 1.5mm;
-  }
-
-  .race {
-    grid-template-columns: 40mm minmax(0, 1fr);
-    gap: 3mm;
-    padding: 3mm 0;
-  }
-
-  .tier {
-    font-size: 6.5pt;
-    margin-bottom: 1mm;
-  }
-
-  .head-photo {
-    height: 30mm;
-  }
-
-  .race li {
-    grid-template-columns: 18mm minmax(0, 1fr);
-    gap: 3mm;
-    font-size: 8.5pt;
-    line-height: 1.35;
-  }
-
-  .mark {
-    font-size: 6.5pt;
-  }
-
-  .race,
-  .ph {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .footer-contact {
-    gap: 4mm;
-  }
-
-  /* Parcours : une colonne, photo en bandeau large */
-  .split {
-    grid-template-columns: 1fr;
-    gap: 3mm;
-  }
-
-  .split-photo {
-    position: static;
-    height: 46mm;
-    min-height: 0;
-  }
-
-  .split-photo img {
-    object-position: center 34%;
-  }
-
-  .split-photo figcaption {
-    right: 6px;
-    bottom: 6px;
-    padding: 2px 5px;
-    font-size: 7pt;
-  }
-
-  .timeline {
-    margin-top: 3mm;
-  }
-
-  .timeline li {
-    padding: 1.2mm 0;
-  }
-
-  .timeline time {
-    font-size: 7.5pt;
-  }
-
-  .timeline span {
-    font-size: 9pt;
-  }
-
-  .timeline-country {
-    font-size: 8pt;
-  }
-
-  /* Palmares : debut de la deuxieme page */
-  .honours {
-    padding: 0 0 3mm;
-    border-top: 0;
-    break-before: page;
-    page-break-before: always;
-  }
-
-  .honours-inner {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 6mm;
-  }
-
-  .honours-main {
-    gap: 5mm;
-  }
-
-  .honours-num {
-    font-size: 22pt;
-  }
-
-  .honours-aside {
-    padding-left: 5mm;
-  }
-
-  .honours-row {
-    padding: 1.5mm 0;
-  }
-
-  .honours-row .honours-num {
-    font-size: 13pt;
-  }
-
-  .honours-row h3 {
-    font-size: 9pt;
-  }
-
-  .honours-row .honours-place {
-    margin-top: 0;
-    font-size: 8pt;
-  }
-
-  .honours-place {
-    margin-top: 1mm;
-    font-size: 8.5pt;
-  }
-
-  .city-list {
-    margin-top: 1mm;
-    font-size: 8.5pt;
-    line-height: 1.35;
-  }
-
-  /* Galerie */
-  .gallery,
-  .sponsor-grid {
-    gap: 2mm;
+    break-after: avoid;
   }
 
   .gallery {
-    grid-template-columns: repeat(4, 1fr);
+    gap: 6mm;
   }
 
-  .gallery figure,
-  .gallery figure:last-child {
-    grid-column: auto;
-    aspect-ratio: auto;
-    height: 34mm;
-  }
-
-  .section-head {
-    margin-bottom: 2mm;
-  }
-
-  /* Partenaires */
-  .sponsor-grid,
-  .sponsor-grid .sponsor:first-child {
-    grid-template-columns: repeat(2, 1fr);
-    grid-column: auto;
-  }
-
-  .sponsor:has(.sponsor-placeholder) {
-    display: none !important;
-  }
-
-  .sponsor-logo {
-    height: 20mm;
-  }
-
-  .sponsor figcaption {
-    font-size: 9pt;
-  }
-
-  .sponsor figcaption small {
-    font-size: 7.5pt;
-  }
-
-  .sponsor-dark .sponsor-logo {
-    background: var(--ink);
-    border-color: var(--ink);
+  .sponsor-logo img,
+  img {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-
-  /* Pied de page : il porte le contact */
-  .site-footer {
-    margin-top: 4mm;
-    padding: 2mm 0 0;
-    background: none;
-    color: var(--muted-light);
-    border-top: 1px solid #d5e1df;
-    font-size: 8.5pt;
-  }
-
-  .footer-inner {
-    gap: 2mm;
-  }
-
-  .footer-inner .brand {
-    color: var(--ink);
-  }
-
-  .footer-inner nav {
-    display: none !important;
   }
 }

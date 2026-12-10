@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071f2b" />
+    <meta
+      name="description"
+      content="Portfolio sportif — le parcours, les résultats et les photos d’un athlète de kayak de vitesse"
+    />
+    <title>Laurent Pomerleau — Kayak de vitesse</title>
+    <link rel="stylesheet" href="style.css?v=21" />
+    <style media="print">
+      /* Impression sobre : fond blanc, texte noir, photos en noir et blanc */
+      @page { size: A4; margin: 12mm; }
+
+      *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        background-image: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html, body, .section, .section-dark, .section-light, .hero,
+      .profile-card, .race, .site-footer, .head-photo, .gallery figure,
+      .profile-facts > div.is-key, .btn {
+        background: #fff !important;
+        color: #111 !important;
+      }
+
+      .section { padding: 6mm 0 !important; min-height: 0 !important; }
+
+      .reveal { opacity: 1 !important; transform: none !important; }
+
+      /* Éléments inutiles sur papier */
+      .site-header, .menu-toggle, #contact, .hero-shade, .sponsor-placeholder {
+        display: none !important;
+      }
+
+      /* Hero : titre seul, photo en noir et blanc */
+      .hero { height: auto !important; min-height: 0 !important; border-bottom: 1px solid #999; padding-bottom: 4mm; }
+      .hero-image { position: static !important; height: 60mm !important; width: 100%; object-fit: cover; }
+      .hero-copy { position: static !important; transform: none !important; width: auto !important; padding-top: 4mm; color: #111 !important; }
+      .hero h1 { color: #000 !important; font-size: 30pt !important; line-height: 1.05 !important; }
+      .hero-meta { color: #444 !important; font-size: 10pt !important; margin-top: 2mm !important; }
+
+      /* Photos en noir et blanc */
+      .hero-image, .profile-photo img, .head-photo img, .gallery img {
+        filter: grayscale(100%) !important;
+      }
+
+      /* Titres et textes */
+      h1, h2, h3, .section-dark h2, .section-light h2 { color: #000 !important; }
+      h2 { font-size: 18pt !important; border-bottom: 0.5pt solid #999; padding-bottom: 1.5mm; margin-bottom: 4mm !important; }
+      h3 { font-size: 11pt !important; }
+      .intro, .race h3 span, .race li, .section-head p, .race-label span { color: #444 !important; }
+      .race li, .intro { font-size: 10pt !important; }
+      .tier, .profile-facts dt { color: #555 !important; font-size: 8pt !important; }
+      .mark { color: #000 !important; font-weight: 700 !important; }
+      strong { color: #000 !important; }
+
+      /* Profil */
+      .profile-card { display: flex !important; gap: 6mm; padding: 0 !important; }
+      .profile-photo { flex: 0 0 40mm; height: 50mm !important; }
+      .profile-facts { flex: 1; }
+      .profile-facts > div { border-bottom: 0.4pt solid #ccc !important; padding: 1.5mm 0 !important; }
+      .profile-facts > div.is-key { border: 1px solid #999 !important; padding: 2mm !important; margin: 0 !important; }
+      .profile-facts dd, .profile-facts > div.is-key dd { font-weight: 600 !important; }
+
+      /* Saisons et résultats */
+      .season-year { color: #000 !important; border-bottom: 1px solid #000 !important; font-size: 13pt !important; }
+      .season { margin-top: 4mm !important; }
+      .race { border-bottom: 0.4pt solid #ddd !important; padding: 2.5mm 0 !important; break-inside: avoid; page-break-inside: avoid; }
+      .race:last-child { border-bottom: 0 !important; }
+      .race li { padding: 0.5mm 0; }
+
+      /* Galerie */
+      .gallery { gap: 4mm !important; }
+      .gallery figure { break-inside: avoid; page-break-inside: avoid; }
+
+      h2, h3, .season-year { break-after: avoid; page-break-after: avoid; }
+
+      a { color: #000 !important; text-decoration: none; }
+      .site-footer { border-top: 0.5pt solid #999; padding: 3mm 0 !important; font-size: 9pt !important; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="#profil">À propos</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#distinctions">Distinctions</a>
+          <a href="#photos">Photos</a>
+        </nav>
+        <a class="nav-cta" href="#contact">contact</a>
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil" aria-label="Présentation">
+        <img
+          class="hero-image"
+          src="assets/photos/hero.jpeg"
+          alt="Laurent Pomerleau en pleine course de kayak de vitesse, pagaie en main"
+        />
+        <div class="hero-shade"></div>
+        <div class="wrap hero-copy">
+          <h1>Laurent<br />Pomerleau</h1>
+          <p class="hero-meta">Kayak de vitesse · K1 / K2 / K4 / C2 / C4</p>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="profil">
+        <div class="wrap narrow">
+          <h2 class="reveal">Profil</h2>
+
+          <div class="profile-card reveal">
+            <figure class="profile-photo">
+              <img
+                src="assets/photos/Gemini_Generated_Image_juuf8ajuuf8ajuuf.jpg"
+                alt="Laurent Pomerleau avec ses médailles, devant le bassin olympique"
+                loading="lazy"
+              />
+            </figure>
+            <dl class="profile-facts">
+              <div><dt>naissance</dt><dd>1<sup>er</sup> mai 2012</dd></div>
+              <div><dt>club</dt><dd>Club nautique de Sherbrooke</dd></div>
+              <div><dt>discipline</dt><dd>Kayak de vitesse (K1, K2, K4, C2, C4)</dd></div>
+              <div class="is-key">
+                <dt>équipe</dt>
+                <dd>Équipe du Québec espoir</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light" id="realisations">
+        <div class="wrap">
+          <div class="results-head reveal">
+            <div class="results-intro">
+              <h2>Mes réalisations</h2>
+              <p class="intro">
+                Les compétitions sont classées par niveau — essais de l’équipe nationale, championnats
+                canadiens, puis championnats québécois et circuit provincial.
+              </p>
+            </div>
+            <figure class="head-photo">
+              <img
+                src="assets/photos/action.jpeg"
+                alt="Laurent Pomerleau en sprint, pagaie en main et gerbe d’eau autour du kayak"
+                loading="lazy"
+              />
+              <figcaption>en action</figcaption>
+            </figure>
+          </div>
+
+            <div class="season">
+              <p class="season-year">2026</p>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">National</p>
+                  <h3>
+                    Team Trials 2
+                    <span>essais de l’équipe nationale · Montréal, juin</span>
+                  </h3>
+                </div>
+                <ul>
+                  <li>
+                    <span class="mark">1<sup>er</sup> U14</span>
+                    <span>Sélectionné pour la Coupe du Canada</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">National</p>
+                  <h3>
+                    Coupe du Canada
+                    <span>bassin olympique, Montréal · en marge de la Coupe du monde</span>
+                  </h3>
+                </div>
+                <ul>
+                  <li><span class="mark">Argent</span><span>K1 · K2 · K4</span></li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">National</p>
+                  <h3>Championnats canadiens <span>Ottawa, août</span></h3>
+                </div>
+                <ul>
+                  <li><span class="mark">K1</span><span>200 m · 1000 m · 6000 m</span></li>
+                  <li><span class="mark">K2</span><span>500 m · 1000 m</span></li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">Provincial</p>
+                  <h3>Équipe du Québec espoir <span>sélection 2026</span></h3>
+                </div>
+                <ul>
+                  <li><span class="mark">Sélection</span><span>Retenu sur l’équipe provinciale</span></li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">Provincial</p>
+                  <h3>Championnats québécois U16 <span>bassin olympique, août</span></h3>
+                </div>
+                <ul>
+                  <li><span class="mark">Argent</span><span>K1 1000 m</span></li>
+                  <li><span class="mark">Bronze</span><span>K1 200 m</span></li>
+                  <li><span class="mark">Bronze</span><span>K1 6000 m</span></li>
+                  <li><span class="mark"></span><span>K2 500 m · sélection pour les nationaux</span></li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">Provincial</p>
+                  <h3>Championnats québécois U14</h3>
+                </div>
+                <ul>
+                  <li><span class="mark">Or</span><span>K1 500 m</span></li>
+                  <li><span class="mark">Or</span><span>K1 2000 m</span></li>
+                </ul>
+              </div>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">Provincial</p>
+                  <h3>Régates du Québec <span>circuit de la saison</span></h3>
+                </div>
+                <ul>
+
+                  <li><span class="mark"><sup></sup></span><span>Vainqueur des 3 régates</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="season">
+              <p class="season-year">2025</p>
+
+              <div class="race">
+                <div class="race-label">
+                  <p class="tier">Provincial</p>
+                  <h3>Championnats québécois <span>bassin olympique</span></h3>
+                </div>
+                <ul>
+                  <li><span class="mark">Or</span><span>K1 500 m</span></li>
+                </ul>
+              </div>
+            </div>
+        </div>
+      </section>
+
+      <section class="section section-light" id="distinctions">
+        <div class="wrap">
+          <h2 class="reveal">Distinctions</h2>
+          <p class="intro reveal">
+            Titre d’<strong>athlète masculin de l’année en kayak de vitesse</strong> pour chacune des
+            années <strong>2024</strong>, <strong>2025</strong> et <strong>2026</strong>, ainsi que
+            d’autres reconnaissances régionales.
+          </p>
+
+          <div class="season">
+            <p class="season-year">2024 · 2025 · 2026</p>
+
+            <div class="race">
+              <div class="race-label">
+                <p class="tier">Régional</p>
+                <h3>
+                  Athlète masculin de l’année
+                  <span>kayak de vitesse · Estrie</span>
+                </h3>
+              </div>
+              <ul>
+                <li>
+                  <span class="mark">2024</span>
+                  <span>Athlète masculin de l’année de kayak de vitesse</span>
+                </li>
+                <li>
+                  <span class="mark">2025</span>
+                  <span>Athlète masculin de l’année de kayak de vitesse - Finaliste mérite sportif de l'Estrie</span>
+                </li>
+                <li>
+                  <span class="mark">2026</span>
+                  <span>Athlète masculin de l’année de kayak de vitesse</span>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="photos">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2>En images</h2>
+            <p>Quelques instants d’entraînement et de course.</p>
+          </div>
+          <div class="gallery">
+            <figure class="reveal">
+              <img
+                src="assets/photos/course-lac.jpeg"
+                alt="Course de kayak de vitesse sur le lac, dossard 8"
+                loading="lazy"
+              />
+            </figure>
+
+
+            <figure class="reveal">
+              <img
+                src="assets/photos/ottawa-2026.jpeg"
+                alt="Affiche des Championnats canadiens d’Ottawa avec Laurent Pomerleau"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="reveal">
+              <img
+                src="assets/photos/portrait.jpeg"
+                alt="Laurent Pomerleau debout sur le quai, kayak à la main"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="reveal">
+              <img
+                src="assets/photos/sprint.jpeg"
+                alt="Laurent Pomerleau en plein sprint, pagaie en main dans la lumière de fin de journée"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section partenaires masquée pour le moment : supprimer ce commentaire pour la réafficher.
+      <section class="section section-light" id="partenaires">
+        <div class="wrap narrow">
+          <h2 class="reveal">La réussite est un travail d’équipe.</h2>
+          <p class="intro center reveal">
+            Derrière chaque départ, il y a une équipe : mes entraîneurs, mon école, ma famille et mes
+            partenaires. Merci à ceux qui croient à mon projet.
+          </p>
+
+          <p class="label reveal">partenaires</p>
+          <div class="sponsor-grid">
+            <figure class="sponsor reveal">
+              <div class="sponsor-logo sponsor-placeholder" aria-hidden="true"><span>+</span></div>
+              <figcaption>
+                Votre logo ici
+                <small>devenir partenaire</small>
+              </figcaption>
+            </figure>
+            <figure class="sponsor reveal">
+              <div class="sponsor-logo sponsor-placeholder" aria-hidden="true"><span>+</span></div>
+              <figcaption>
+                Votre logo ici
+                <small>devenir partenaire</small>
+              </figcaption>
+            </figure>
+            <figure class="sponsor reveal">
+              <div class="sponsor-logo sponsor-placeholder" aria-hidden="true"><span>+</span></div>
+              <figcaption>
+                Votre logo ici
+                <small>devenir partenaire</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <section class="section section-dark" id="contact">
+        <div class="wrap">
+          <h2 class="center reveal">Un projet, un partenariat ?</h2>
+
+          <ul class="contact-details reveal">
+            <li>
+              <span>e-mail</span>
+              <a href="mailto:laurentpomerleau12@gmail.com">Laurentpomerleau12@gmail.com</a>
+            </li>
+          </ul>
+
+          <form class="contact-form reveal" id="contact-form">
+            <div class="field-row">
+              <label>Prénom
+                <input name="firstName" autocomplete="given-name" placeholder="Prénom" required />
+              </label>
+              <label>Nom
+                <input name="lastName" autocomplete="family-name" placeholder="Nom" required />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>E-mail
+                <input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required />
+              </label>
+              <label>Téléphone
+                <input name="phone" type="tel" autocomplete="tel" placeholder="+1 000 000 0000" />
+              </label>
+            </div>
+            <label>Message
+              <textarea name="message" rows="5" placeholder="Parlons de votre projet…" required></textarea>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="consent" required />
+              <span>J’accepte que mes informations soient utilisées pour répondre à ma demande.</span>
+            </label>
+            <button class="btn" type="submit">envoyer</button>
+            <p class="note" id="form-note">
+              Le bouton ouvrira votre application e-mail avec le message prérempli.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#accueil">lp</a>
+        <nav aria-label="Liens de pied de page">
+          <a href="#profil">À propos</a>
+          <a href="#contact">Me contacter</a>
+        </nav>
+        <div class="footer-contact">
+          <a href="mailto:laurentpomerleau12@gmail.com">laurentpomerleau12@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
